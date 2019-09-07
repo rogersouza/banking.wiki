@@ -140,3 +140,57 @@ status_code: 200
 }
 ```
 
+***
+
+### Withdrawals
+**Saque de dinheiro da carteira do usuário autenticado**
+
+```http
+GET /api/v1/withdrawals
+```
+
+**Parâmetros**
+
+
+| Parâmetro | Descrição                                  | Obrigatório |
+|-----------|--------------------------------------------|--------------
+| amount    | A quantidade de dinheiro a ser sacada     | Sim        |
+
+
+É necessário que o `amount` seja uma string com um valor numérico que
+use virgula como separador.
+
+**Exemplo de requisição válida**
+
+```json
+{
+  "amount": "1000,00"
+}
+```
+
+**Response de sucesso**
+
+```http
+status_code: 201
+
+{
+  "amount": "R$1.000,00",
+  "id": 7,
+  "withdrawn_at": "2019-09-07T23:28:29"
+}
+```
+
+**Em casos onde o `amount` seja inválido**
+
+```http
+status_code: 400
+
+{
+  "errors": {
+    "amount": ["is invalid"]
+  }
+}
+```
+
+**Nota: O `amount` deverá ser um valor positivo**
+
