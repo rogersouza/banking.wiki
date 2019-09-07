@@ -48,5 +48,5 @@ status_code: 400
 }
 ```
 
-
+**Nota: A criação de usuário deposita automaticamente R$1000,00 em sua carteira**
 
