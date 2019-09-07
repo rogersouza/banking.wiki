@@ -27,7 +27,7 @@ POST /api/v1/users
 **Response de sucesso**
 
 ```http
-status_code: 200
+status_code: 201
 
 {
   "id": 1,
@@ -50,3 +50,67 @@ status_code: 400
 
 **Nota: A criação de usuário deposita automaticamente R$1000,00 em sua carteira**
 
+
+***
+
+
+### Autenticação
+**Gerando um token de autenticação apartir de um usuário válido**
+
+```http
+POST /api/v1/auth-token
+```
+
+**Parâmetros**:
+
+
+| Parâmetro | Descrição                                  | Obrigatório |
+|-----------|--------------------------------------------|--------------
+| email     | O email de um usuário existente            | Sim         |
+| password  | A senha do usuário                         | Sim         |
+
+
+**Exemplo de requisição válida**
+
+```json
+{
+  "email": "user@mail.com",
+  "password": "userpassword"
+}
+```
+
+**Response de sucesso**
+
+```http
+status_code: 200
+
+{
+  "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJhdXRoIiwiZXhwIjoxNTY5ODQ4NjUxLCJpYXQiOjE1Njc0Mjk0NTEsImlzcyI6ImF1dGgiLCJqdGkiOiI5MWRkNjExZi1mODM5LTQyMjEtYWUxNC05MWUyM2Y4ZmQwYzciLCJuYmYiOjE1Njc0Mjk0NTAsInN1YiI6IjMiLCJ0eXAiOiJhY2Nlc3MifQ.giy-IuBFpaifUJRXox0SQKy3rtFtCehIfRpq1WBQpf1dQdnLpZYyUvNN65U-5uf8Hqky__NC6AA1F0gJndCppg"
+}
+```
+
+**Em caso de parâmetros incompletos ou inválidos**
+
+```http
+status_code: 400
+
+{
+  "errors": {
+    "email": ["has invalid format"]
+  }
+}
+```
+
+**Em caso de credenciais inválidas**
+
+```http
+status_code: 401
+
+{
+  "errors": {
+    "detail": "Unauthorized"
+  }
+}
+```
+
+***
