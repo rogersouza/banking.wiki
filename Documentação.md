@@ -122,3 +122,21 @@ que o header **Authorization** seja passado da seguinte maneira:
 Caso contrário, a API responderá com status 401
 
 ***
+
+### Wallet
+**Leitura da quantidade de fundos na conta do usuário autenticado**
+
+```http
+GET /api/v1/wallet
+```
+
+**Response de sucesso**
+
+```http
+status_code: 200
+
+{
+  "balance": "R$1.000,00"
+}
+```
+
