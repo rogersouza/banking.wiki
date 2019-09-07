@@ -113,4 +113,12 @@ status_code: 401
 }
 ```
 
+Para todos os endpoints, com exceção de `POST /api/v1/users` e `POST api/v1/auth-token`, será necessário
+que o header **Authorization** seja passado da seguinte maneira:
+
+
+`Authorization: Bearer VALID_TOKEN`
+
+Caso contrário, a API responderá com status 401
+
 ***
