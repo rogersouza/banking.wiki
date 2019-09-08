@@ -154,7 +154,7 @@ GET /api/v1/withdrawals
 
 | Parâmetro | Descrição                                  | Obrigatório |
 |-----------|--------------------------------------------|--------------
-| amount    | A quantidade de dinheiro a ser sacada      | Sim        |
+| amount    | A quantidade de dinheiro a ser sacada      | Sim         |
 
 
 É necessário que o `amount` seja um float ou uma uma string com um valor numérico que
@@ -292,3 +292,62 @@ status_code: 400
 }
 ```
 
+***
+
+### Backoffice
+**Relatório contendo o total transacionado**
+
+```http
+GET /api/backoffice/v1/reports
+```
+
+**Parâmetros (Filtragem por dia)**
+
+| Parâmetro              | Descrição                                   | Omitido     |
+|------------------------|---------------------------------------------|-------------|
+| day                    | O dia a ser filtrado                        | Não         | 
+| month                  | O mês a ser filtrado                        | Não         |
+| year                   | O ano a ser filtrado                        | Não         |
+
+**Exemplo de requisição**
+```http
+GET /api/backoffice/v1/reports?day=10&month=10&year=2019
+```
+
+**Parâmetros (Filtragem por mês)**
+
+| Parâmetro              | Descrição                                   | Omitido     |
+|------------------------|---------------------------------------------|--------------
+| day                    | Não deve ser passado nesse caso             | Sim         |
+| month                  | O mês a ser filtrado                        | Não         |
+| year                   | O ano a ser filtrado                        | Não         |
+
+**Exemplo de requisição**
+
+```http
+GET /api/backoffice/v1/reports?month=10&year=2019
+```
+
+**Parâmetros (Filtragem por Ano)**
+
+| Parâmetro              | Descrição                                   | Omitido     |
+|------------------------|---------------------------------------------|--------------
+| day                    | Não deve ser passado nesse caso             | Sim         |
+| month                  | Não deve ser passado nesse caso             | Sim         |
+| year                   | O ano a ser filtrado                        | Não         |
+
+**Exemplo de requisição**
+```http
+GET /api/backoffice/v1/reports?year=2019
+```
+
+**Response de sucesso**
+
+```
+system_credit -> Total de transações com origem interna ao sistema, como por exemplo o crédito inicial
+transfers     -> Total de transações de transferência
+withdrawals   -> Total de transações de saque
+total         -> system_credit + transfers + withdrawals
+```
+
+ 
