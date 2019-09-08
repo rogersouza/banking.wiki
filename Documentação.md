@@ -366,10 +366,10 @@ status_code: 200
 O sistema é capaz de identificar o tipo de relatório desejado pela combinação de filtro passada como parâmetro.
 Caso a combinação de filtros não seja reconhecida, será retornado um erro como descrito abaixo 
 
-| Error                          | Response                                    | status_code |
-|--------------------------------|---------------------------------------------|--------------
-| Data inválida                  | `{"errors": "invalid date"}`                | 404         |
-| Combinação de filtros inválida | `{"errors": "invalid filter combination"}`  | 404         |
+| Error                          | Response                                      | status_code |
+|--------------------------------|-----------------------------------------------|--------------
+| Data inválida                  | chave "errors" com os problemas de cada campo | 404         |
+| Combinação de filtros inválida | Not found                                     | 404         |
 
 ***
 
