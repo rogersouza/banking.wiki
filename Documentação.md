@@ -154,11 +154,13 @@ GET /api/v1/withdrawals
 
 | Parâmetro | Descrição                                  | Obrigatório |
 |-----------|--------------------------------------------|--------------
-| amount    | A quantidade de dinheiro a ser sacada     | Sim        |
+| amount    | A quantidade de dinheiro a ser sacada      | Sim        |
 
 
-É necessário que o `amount` seja uma string com um valor numérico que
-use virgula como separador.
+É necessário que o `amount` seja um float ou uma uma string com um valor numérico que
+use virgula como separador. É importante saber que os valores são [arredondados](https://pt.wikipedia.org/wiki/Arredondamento) e que apenas
+duas casas decimais são utilizadas
+
 
 **Exemplo de requisição válida**
 
@@ -193,4 +195,3 @@ status_code: 400
 ```
 
 **Nota: O `amount` deverá ser um valor positivo**
-
