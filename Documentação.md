@@ -343,11 +343,33 @@ GET /api/backoffice/v1/reports?year=2019
 
 **Response de sucesso**
 
-```
-system_credit -> Total de transações com origem interna ao sistema, como por exemplo o crédito inicial
-transfers     -> Total de transações de transferência
-withdrawals   -> Total de transações de saque
-total         -> system_credit + transfers + withdrawals
-```
+```http
+status_code: 200
 
- 
+{
+  "system_credit": "R$5.000,00",
+  "total": "R$6.620,00",
+  "transfers": "R$1.320,00",
+  "withdrawals": "R$300,00"
+}
+
+```
+| Campo                  | Descrição                                   |
+|------------------------|---------------------------------------------|
+| system_credit          | Total de origem interna ao sistema, como por exemplo o crédito inicial |
+| transfers              | Total de transações de transferência |
+| withdrawals            | Total de transações de saque |
+| total                  | system_credit + transfers + withdrawals |
+
+**Erros**
+
+O sistema é capaz de identificar o tipo de relatório desejado pela combinação de filtro passada como parâmetro.
+Caso a combinação de filtros não seja reconhecida, será retornado um erro como descrito abaixo 
+
+| Error                          | Response                                    | status_code |
+|--------------------------------|---------------------------------------------|--------------
+| Data inválida                  | `{"errors": "invalid date"}`                | 404         |
+| Combinação de filtros inválida | `{"errors": "invalid filter combination"}`  | 404         |
+
+***
+
