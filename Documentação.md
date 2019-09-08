@@ -194,4 +194,101 @@ status_code: 400
 }
 ```
 
+**Em caso de saldo insuficiente**
+
+```http
+status_code: 400
+
+{
+  "errors": "insufficient funds"
+}
+```
+
 **Nota: O `amount` deverá ser um valor positivo**
+
+***
+
+### Transfers
+**Trasferência de dinheiro entre o usuário autenticado e um usuário de destino**
+
+```http
+GET /api/v1/transfers
+```
+
+**Parâmetros**
+
+
+| Parâmetro              | Descrição                                   | Obrigatório |
+|------------------------|---------------------------------------------|--------------
+| amount                 | A quantidade de dinheiro a ser transferida  | Sim         |
+| destination_user_id    | O id do usuário que receberá a trasferência | Sim         |
+
+Um `amount` válido segue as mesmas regras descritas em [withdrawals](#Withdrawals)
+
+**Exemplo de requisição válida**
+
+```json
+{
+  "amount": "50,0",
+  "destination_user_id": 3
+}
+```
+
+**Response de sucesso**
+
+```http
+status_code: 201
+
+{
+  "amount": "R$50,00",
+  "destination_user_id": 3,
+  "id": 1
+}
+```
+
+**Em caso de usuário de destino inexistente**
+
+```http
+status_code: 400
+
+{
+  "errors": {
+    "destination_user_id": ["doesn't exist"]
+  }
+}
+```
+
+**Em caso de `amount` inválido**
+
+```http
+status_code: 400
+
+{
+  "errors": {
+    "amount": ["is invalid"]
+  }
+}
+```
+
+**Em caso de `amount` negativo**
+
+```http
+status_code: 400
+
+{
+  "errors": {
+    "amount": ["must be positive"]
+  }
+}
+```
+
+**Em caso de saldo insuficiente**
+
+```http
+status_code: 400
+
+{
+  "errors": "insufficient funds"
+}
+```
+
