@@ -1,10 +1,10 @@
 # Índice
 
-1. [users](#Users)
-2. [authentication](#Autenticação)
-3. [withdrawals](#Withdrawals)
-4. [transfers](#Transfers)
-5. [reports](#Backoffice)
+1. [Users](#Users)
+2. [Authentication](#Autenticação)
+3. [Withdrawals](#Withdrawals)
+4. [Transfers](#Transfers)
+5. [Reports](#Backoffice)
 
 ***
 
