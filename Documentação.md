@@ -10,7 +10,7 @@
 
 # Contexto
 
-A API sempre utilizará o usuário autenticado, como contexto (conforme descrito em na sessão de autenticação)
+A API sempre utilizará o usuário autenticado, como contexto (conforme descrito em na sessão de autenticação). Ou seja, para saques e transferências, o dinheiro sacado sairá da carteira do usuário de contexto. 
 
 ***
 
