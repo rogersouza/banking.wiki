@@ -48,7 +48,7 @@ status_code: 400
 }
 ```
 
-**Nota: A criação de usuário deposita automaticamente R$1000,00 em sua carteira**
+**Nota**: A criação de usuário deposita automaticamente R$1000,00 em sua carteira.
 
 
 ***
@@ -119,7 +119,7 @@ que o header **Authorization** seja passado da seguinte maneira:
 
 `Authorization: Bearer VALID_TOKEN`
 
-Caso contrário, a API responderá com status 401
+Caso contrário, a API responderá com `status_code 401`.
 
 ***
 
@@ -159,7 +159,7 @@ GET /api/v1/withdrawals
 
 É necessário que o `amount` seja um float ou uma uma string com um valor numérico que
 use virgula como separador. É importante saber que os valores são [arredondados](https://pt.wikipedia.org/wiki/Arredondamento) e que apenas
-duas casas decimais são utilizadas
+duas casas decimais são utilizadas.
 
 
 **Exemplo de requisição válida**
@@ -364,7 +364,7 @@ status_code: 200
 **Erros**
 
 O sistema é capaz de identificar o tipo de relatório desejado pela combinação de filtro passada como parâmetro.
-Caso a combinação de filtros não seja reconhecida, será retornado um erro como descrito abaixo 
+Caso a combinação de filtros não seja reconhecida, será retornado um erro como descrito abaixo.
 
 | Error                          | Response                                      | status_code |
 |--------------------------------|-----------------------------------------------|--------------
