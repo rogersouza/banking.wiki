@@ -1,3 +1,20 @@
+# Índice
+
+1. [users](#Users)
+2. [authentication](#Autenticação)
+3. [withdrawals](#Withdrawals)
+4. [transfers](#Transfers)
+5. [reports](#Backoffice)
+
+***
+
+# Contexto
+
+A API sempre utilizará o usuário autenticado, como contexto (conforme descrito em na sessão de autenticação)
+
+***
+
+
 ### Users
 **Criação de usuários**
 
