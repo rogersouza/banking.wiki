@@ -89,7 +89,7 @@ status_code: 200
 }
 ```
 
-**Em caso de parâmetros incompletos ou inválidos**
+**Em caso de credenciais incompletas ou inválidas**
 
 ```http
 status_code: 400
@@ -101,7 +101,7 @@ status_code: 400
 }
 ```
 
-**Em caso de credenciais inválidas**
+**Em caso de credenciais incorretas**
 
 ```http
 status_code: 401
@@ -120,6 +120,10 @@ que o header **Authorization** seja passado da seguinte maneira:
 `Authorization: Bearer VALID_TOKEN`
 
 Caso contrário, a API responderá com `status_code 401`.
+
+**Sobre o usuário autenticado**
+
+A API utilizará o usuário autenticado como contexto para as ações. Dessa forma, em saques e trânsferências, o usuário será identificado como o solicitador da ação.
 
 ***
 
